@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Knockout.js To-Do List</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.4.0/knockout-min.js"></script>
+</head>
+<body>
+  <h2>Dynamic To-Do List</h2>
+
+  <input type="text" data-bind="value: newTask, valueUpdate: 'input'" placeholder="Enter a task">
+  <button data-bind="click: addTask">Add Task</button>
+
+  <ul data-bind="foreach: tasks">
+    <li>
+      <span data-bind="text: $data"></span>
+      <button data-bind="click: $parent.removeTask">Remove</button>
+    </li>
+  </ul>
+
+  <script>
+    function AppViewModel() {
+      let self = this;
+
+      self.newTask = ko.observable("");
+
+      self.tasks = ko.observableArray([]);
+
+      self.addTask = function() {
+        if (self.newTask().trim() !== "") {
+          self.tasks.push(self.newTask()); 
+          self.newTask(""); 
+        }
+      };
+
+      self.removeTask = function(task) {
+        self.tasks.remove(task);
+      };
+    }
+
+    ko.applyBindings(new AppViewModel());
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Custom Binding Example</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.4.0/knockout-min.js"></script>
+</head>
+<body>
+  <h2>Custom binding highlight text example</h2>
+
+  <div data-bind="highlight: isImportant">This is important text!</div>
+
+  <br>
+  <button data-bind="click: toggleHighlight">Toggle Background Color</button>
+
+  <script>
+    ko.bindingHandlers.highlight = {
+      update: function(element, valueAccessor) {
+        let value = ko.unwrap(valueAccessor());
+        element.style.backgroundColor = value ? "yellow" : "";
+      }
+    };
+
+    function AppViewModel() {
+      let self = this;
+
+      self.isImportant = ko.observable(false);
+
+      self.toggleHighlight = function() {
+        self.isImportant(!self.isImportant()); 
+      };
+    }
+
+    ko.applyBindings(new AppViewModel());
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Computed Observable Example</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.4.0/knockout-min.js"></script>
+</head>
+<body>
+  <h2>Total Calculation</h2>
+
+  Price: <input type="number" data-bind="value: price, valueUpdate: 'input'"> <br>
+  Quantity: <input type="number" data-bind="value: quantity, valueUpdate: 'input'"> <br>
+
+  <h3>Total: <span data-bind="text: total"></span></h3>
+
+  <script>
+    function AppViewModel() {
+      let self = this;
+
+      self.price = ko.observable(0);
+      self.quantity = ko.observable(0);
+
+      self.total = ko.computed(function() {
+        return self.price() * self.quantity();
+      });
+    }
+
+    ko.applyBindings(new AppViewModel());
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Details Form</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Employee Details</h2>
+        <form id="employeeForm">
+            <label>Name:<br>
+                <input type="text" id="name" required>
+            </label><br>
+            <label>Job:<br>
+                <input type="text" id="job" required>
+            </label><br>
+            <label>Salary:<br>
+                <input type="number" id="salary" required min="1">
+            </label><br>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    <div id="output" class="result" style="display:none;"></div>
+
+    <script src="form.js"></script>
+
+    <!-- <script>
+        document.getElementById('employeeForm').onsubmit = function(event) {
+            event.preventDefault();
+            // Retrieve values
+            const name = document.getElementById('name').value.trim();
+            const job = document.getElementById('job').value.trim();
+            const salary = document.getElementById('salary').value.trim();
+
+            // Display the values
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = `
+                <div><span class="label">Name:</span> ${name}</div>
+                <div><span class="label">Job:</span> ${job}</div>
+                <div><span class="label">Salary:</span> $${salary}</div>
+            `;
+            outputDiv.style.display = 'block';
+
+            // Optionally, clear form
+            document.getElementById('employeeForm').reset();
+        }
+    </script> -->
+</body>
+</html>
